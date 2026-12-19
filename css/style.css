@@ -249,28 +249,25 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 /* specimen tag */
 .tag {
   position: relative;
+  /* a dark, rusty fallen leaf */
   background:
-    linear-gradient(160deg, #e6dac1, #d3c3a3);
-  color: #2b2016;
+    radial-gradient(120% 80% at 15% 0%, rgba(176, 92, 42, .35), transparent 60%),
+    linear-gradient(160deg, #5a2f19 0%, #44230f 55%, #2f180c 100%);
+  color: #f0e2cc;
   padding: 1.6rem;
   border-radius: 6px;
-  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .95), 0 2px 0 rgba(255, 255, 255, .15) inset;
+  border: 1px solid rgba(201, 120, 64, .28);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .95);
 }
-.tag__head {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
-  color: #6b4e33; margin: 0 0 1rem; text-align: center;
-  border-bottom: 1px dashed rgba(60, 40, 25, .4); padding-bottom: .8rem;
-}
-.tag__head em { text-transform: none; font-family: var(--serif); font-size: 1.05rem; letter-spacing: 0; }
 .facts { margin: 0; }
 .facts div {
   display: grid; grid-template-columns: 8.2rem 1fr; gap: .8rem;
-  padding: .55rem 0; border-bottom: 1px solid rgba(60, 40, 25, .18);
+  padding: .55rem 0; border-bottom: 1px solid rgba(232, 170, 120, .16);
 }
 .facts div:last-child { border-bottom: 0; }
 .facts dt {
   font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--tuber-dk); padding-top: .3rem;
+  color: #e0a46e; padding-top: .3rem;
 }
 .facts dd { margin: 0; font-size: 1.05rem; line-height: 1.35; }
 
