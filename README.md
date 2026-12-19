@@ -17,11 +17,11 @@ tools/make-pdf.js     builds that PDF from the page's print styles
 tools/compress-pdf.py shrinks the PDF's photos
 ```
 
-The page is laid out as a dig through the soil: each section is a soil horizon (O, A, E, B, C, R), getting darker the deeper you scroll.
+The page has a dark soil-brown background with simple root lines drawn along the sides.
 
 ## Editing
 
-- Text lives in `index.html`; each section is marked with a comment like `<!-- ============ A HORIZON: CONCEPT ============ -->`.
+- Text lives in `index.html`; each section is marked with a comment like `<!-- ============ CONCEPT ============ -->`.
 - Colours are CSS variables at the top of `css/style.css` (`--tuber` is the sweet-potato purple).
 - To change the roots' density, edit `budget`, `branch` and `spacing` in `drawCanvas()` in `js/roots.js`.
 

@@ -130,7 +130,7 @@
   // Reveal on scroll + active nav link
   // ---------------------------------------------------------------
   function setupReveal() {
-    var els = document.querySelectorAll(".layer h2, .layer .split > *, .sketch, .needs, .columns, .ring, .horizon");
+    var els = document.querySelectorAll(".layer h2, .layer .split > *, .sketch, .needs, .columns, .ring");
     if (!("IntersectionObserver" in window) || reduceMotion) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

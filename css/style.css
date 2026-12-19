@@ -119,11 +119,6 @@ a:hover { color: var(--paper); }
 .layer { position: relative; padding: clamp(4.5rem, 10vw, 8rem) 0; }
 
 
-.horizon {
-  font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--root); margin: 0 0 .9rem;
-}
-.horizon span { color: var(--root-lt); margin-right: .5rem; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.08; color: var(--paper); }
 h2 {
@@ -195,8 +190,6 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 }
 @media (min-width: 880px), print { .hero__inner { grid-template-columns: 1.3fr .8fr; } }
 
-.horizon--surface { color: var(--fern); }
-.horizon--surface span { color: var(--lichen); }
 
 .hero__title {
   margin: 0;
@@ -515,15 +508,14 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   h2 { font-size: 20pt; margin-bottom: 3.5mm; }
   .h2--small { font-size: 14pt; margin-bottom: 2.5mm; }
   h3 { font-size: 11.5pt; }
-  .horizon { margin-bottom: 1.5mm; font-size: 6.5pt; }
   .prose p { margin-bottom: .7em; max-width: none; }
   .split { gap: 7mm; }
   .note { margin: -1mm 0 4mm; }
 
   /* keep blocks whole across pages */
   .tag, figure, .needs__list li, .ring li, .ring h3, .taproot li, .team div, .partners li,
-  .split--about, .split--contact, h2, h3, .horizon { break-inside: avoid; }
-  h2, h3, .horizon { break-after: avoid; }
+  .split--about, .split--contact, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
 
   .tag { padding: 4mm; box-shadow: none; }
   .facts div { padding: 1mm 0; grid-template-columns: 26mm 1fr; }
@@ -567,7 +559,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 
   .split--contact { display: block; }
   .layer--r { padding: 3mm 0 2mm; }
-  .layer--r .horizon, .photo--contact { display: none; }
+  .photo--contact { display: none; }
   .contact__name, .contact__place, .contact__mail, .contact__note { display: inline; margin: 0 4mm 0 0; }
   .contact h2 { margin-bottom: 2mm; }
   .contact__note { margin: 2mm 0; }
