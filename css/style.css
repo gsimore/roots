@@ -451,6 +451,15 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .contact__place { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--root); margin: .2rem 0 1.4rem; }
 .contact__mail { font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem); color: var(--tuber-lt); }
 .contact__note { color: var(--text-dim); font-style: italic; margin: 1.2rem 0 2rem; }
+.contact__links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.contact__links a {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--mono); font-size: .85rem; letter-spacing: .04em;
+  color: var(--lichen); text-decoration: none;
+}
+.contact__links a:hover { color: var(--paper); }
+.contact__links svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; flex: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .photo--contact { max-width: 380px; justify-self: center; }
 
 /* ---------- footer ---------- */
@@ -564,5 +573,8 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   .contact__note { margin: 2mm 0; }
   .photo--contact img { max-height: 38mm; width: auto; }
   .contact__mail { text-decoration: none; }
+  .contact__links { margin-top: 1.5mm; gap: 1mm 6mm; }
+  .contact__links a { font-size: 8pt; }
+  .contact__links svg { width: 3.4mm; height: 3.4mm; }
 
 }
