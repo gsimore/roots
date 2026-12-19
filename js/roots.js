@@ -1,4 +1,4 @@
-/* ROOTS — procedural roots, leaf litter, falling leaves, reveals.
+/* ROOTS — procedural roots, leaf litter, reveals.
    Everything here is decoration: the page reads fine without it. */
 (function () {
   "use strict";
@@ -83,22 +83,8 @@
     mound.setAttribute("fill", "#140e0a");
     svg.appendChild(mound);
 
-    // twigs
-    for (var t = 0; t < 14; t++) {
-      var tw = document.createElementNS(SVGNS, "path");
-      var tx = rand() * W, ty = 110 + rand() * 110, len = 60 + rand() * 120, a = (rand() - .5) * .6;
-      var ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len;
-      tw.setAttribute("d", "M" + tx + " " + ty + " Q" + ((tx + ex) / 2) + " " + ((ty + ey) / 2 + (rand() - .5) * 14) + " " + ex + " " + ey +
-        " M" + ((tx + ex) / 2) + " " + ((ty + ey) / 2) + " l" + (10 + rand() * 18) + " " + (-8 - rand() * 12));
-      tw.setAttribute("stroke", rand() < .5 ? "#2c1f14" : "#3a2a1d");
-      tw.setAttribute("stroke-width", (2 + rand() * 3).toFixed(1));
-      tw.setAttribute("stroke-linecap", "round");
-      tw.setAttribute("fill", "none");
-      svg.appendChild(tw);
-    }
-
     // leaves: back to front, smaller/darker at the back
-    var N = 230;
+    var N = 130;
     for (var i = 0; i < N; i++) {
       var k = i / N;
       var y = 95 + Math.pow(rand(), .7) * 150 * (.55 + k * .5);
@@ -113,32 +99,6 @@
     shade.setAttribute("fill", "url(#litter-shade)");
     svg.appendChild(shade);
 
-  }
-
-  // ---------------------------------------------------------------
-  // Falling leaves in the hero
-  // ---------------------------------------------------------------
-  function buildFalling() {
-    var host = document.querySelector(".hero__falling");
-    if (!host || reduceMotion) return;
-    var rand = rng(7);
-    var colors = ["#7a5530", "#8a6a35", "#55653a", "#6e4a2b", "#5a2f55"];
-    for (var i = 0; i < 7; i++) {
-      var el = document.createElement("div");
-      el.className = "leaf-fall";
-      var size = 16 + rand() * 18;
-      var dur = 16 + rand() * 14;
-      el.style.left = (rand() * 96).toFixed(1) + "%";
-      el.style.width = el.style.height = size.toFixed(0) + "px";
-      el.style.animationDuration = dur.toFixed(1) + "s";
-      el.style.animationDelay = (-rand() * dur).toFixed(1) + "s";
-      el.style.setProperty("--drift", ((rand() - .3) * 220).toFixed(0) + "px");
-      var shape = LEAVES[(rand() * LEAVES.length) | 0];
-      el.innerHTML = '<svg viewBox="0 0 100 100"><path d="' + shape.d + '" fill="' + colors[i % colors.length] +
-        '"/><path d="' + shape.rib + '" stroke="rgba(20,12,6,.5)" stroke-width="3" fill="none"/></svg>';
-      el.firstChild.style.animationDuration = (2.5 + rand() * 2.5).toFixed(1) + "s";
-      host.appendChild(el);
-    }
   }
 
   // ---------------------------------------------------------------
@@ -176,47 +136,7 @@
   }
 
   // ---------------------------------------------------------------
-  // Hero: roots trailing down from the title
-  // ---------------------------------------------------------------
-  function buildHeroRoots() {
-    var svg = document.getElementById("hero-roots");
-    var hero = document.querySelector(".hero");
-    var word = document.querySelector(".hero__word");
-    if (!svg || !hero || !word) return;
-    svg.innerHTML = "";
-    var hr = hero.getBoundingClientRect(), wr = word.getBoundingClientRect();
-    var W = Math.round(hr.width), H = Math.round(hr.height);
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var rand = rng(2027);
-    var seeds = [], n = 7;
-    var baseY = wr.bottom - hr.top - wr.height * .14;
-    for (var i = 0; i < n; i++) {
-      seeds.push({
-        x: wr.left - hr.left + wr.width * (.08 + .84 * (i + rand() * .6) / n),
-        y: baseY, a: Math.PI / 2 + (rand() - .5) * .5, w: 2.2 + rand() * 2
-      });
-    }
-    var roots = growRoots({
-      rand: rand, seeds: seeds, budget: 2600, W: W, H: H,
-      step: 3, wiggle: .32, gravity: .03, taper: .985, minW: .35, branch: .05, hair: .02
-    });
-    roots.forEach(function (r, idx) {
-      if (r.pts.length < 3) return;
-      var d = "M" + r.pts[0][0].toFixed(1) + " " + r.pts[0][1].toFixed(1);
-      for (var j = 1; j < r.pts.length; j++) d += "L" + r.pts[j][0].toFixed(1) + " " + r.pts[j][1].toFixed(1);
-      var p = document.createElementNS(SVGNS, "path");
-      p.setAttribute("d", d);
-      p.setAttribute("pathLength", "1");
-      var w0 = r.pts[0][2];
-      p.setAttribute("stroke-width", Math.max(.5, w0 * .8).toFixed(2));
-      p.setAttribute("stroke", w0 > 1.2 ? "rgba(160,122,85,.38)" : "rgba(201,164,122,.22)");
-      p.style.animationDelay = (.3 + Math.min(2, idx * .018)).toFixed(2) + "s";
-      svg.appendChild(p);
-    });
-  }
-
-  // ---------------------------------------------------------------
-  // The big one: roots, stones and tubers behind the whole page
+  // Roots behind the whole page, kept to the side margins
   // ---------------------------------------------------------------
   var canvas = document.getElementById("roots-canvas");
   function pageHeight() {           // measured from content, never from the canvas itself
@@ -247,34 +167,13 @@
     function fadeAt(x) {
       var d = Math.abs(x - cx) / colHalf;            // 0 centre … 1 edge of column
       var t = Math.max(0, Math.min(1, (d - .55) / .55));
-      return .2 + .8 * t * t * (3 - 2 * t);
+      return .05 + .95 * t * t * (3 - 2 * t);
     }
     function depthAt(y) { return Math.max(0, Math.min(1, (y - top) / Math.max(1, H - top))); }
 
-    // --- stones & specks (more of them deeper down)
-    var stones = Math.round(W * H / 26000);
-    for (var s = 0; s < stones; s++) {
-      var sy = top + Math.pow(rand(), .8) * (H - top);
-      var dz = depthAt(sy);
-      if (rand() > .35 + dz * .65) continue;
-      var sx = rand() * W, rx = 2 + rand() * (4 + dz * 16), ry = rx * (.5 + rand() * .4);
-      var g = ctx.createRadialGradient(sx - rx * .3, sy - ry * .4, 0, sx, sy, rx);
-      var tone = 70 + (rand() * 40) | 0;
-      var al = (.18 + rand() * .25) * fadeAt(sx);
-      g.addColorStop(0, "rgba(" + (tone + 30) + "," + (tone + 18) + "," + (tone + 4) + "," + al + ")");
-      g.addColorStop(1, "rgba(" + (tone - 30) + "," + (tone - 38) + "," + (tone - 44) + "," + (al * .6) + ")");
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, rand() * Math.PI, 0, Math.PI * 2); ctx.fill();
-    }
-    for (var k = 0; k < W * H / 1800; k++) {
-      var kx = rand() * W, ky = top + rand() * (H - top);
-      ctx.fillStyle = "rgba(201,164,122," + (rand() * .12 * fadeAt(kx)).toFixed(3) + ")";
-      ctx.fillRect(kx, ky, 1 + rand() * 1.5, 1 + rand() * 1.5);
-    }
-
     // --- root seeds: a row under the leaf litter, plus side roots further down
     var seeds = [];
-    var spacing = W < 700 ? 55 : 75;
+    var spacing = W < 700 ? 90 : 120;
     for (var x = -20; x < W + 20; x += spacing * (.6 + rand() * .8)) {
       seeds.push({ x: x, y: top - 50 - rand() * 50, a: Math.PI / 2 + (rand() - .5) * .8, w: 1.8 + rand() * 4.5 });
     }
@@ -284,8 +183,8 @@
     }
 
     var roots = growRoots({
-      rand: rand, seeds: seeds, budget: W < 700 ? 30000 : 70000, W: W, H: H,
-      step: 4, wiggle: .28, gravity: .018, taper: .9965, minW: .32, branch: .035, hair: .03, tubers: .03
+      rand: rand, seeds: seeds, budget: W < 700 ? 14000 : 30000, W: W, H: H,
+      step: 4, wiggle: .28, gravity: .018, taper: .9965, minW: .32, branch: .025, hair: 0, tubers: 0
     });
 
     roots.forEach(function (r) {
@@ -303,16 +202,6 @@
           ctx.beginPath(); ctx.moveTo(p0[0] - w * .25, p0[1]); ctx.lineTo(p1[0] - w * .25, p1[1]); ctx.stroke();
         }
       }
-      if (r.tuber) {                                    // the odd sweet potato hiding in the dirt
-        var m = pts[Math.floor(pts.length * (.5 + rand() * .4))];
-        var tx = m[0], ty = m[1], tl = 10 + rand() * 12, f2 = fadeAt(tx);
-        var tg = ctx.createRadialGradient(tx - tl * .3, ty - tl * .2, 0, tx, ty, tl);
-        tg.addColorStop(0, "rgba(196,138,192," + (.55 * f2) + ")");
-        tg.addColorStop(.6, "rgba(138,74,138," + (.5 * f2) + ")");
-        tg.addColorStop(1, "rgba(78,38,80," + (.35 * f2) + ")");
-        ctx.fillStyle = tg;
-        ctx.beginPath(); ctx.ellipse(tx, ty, tl, tl * .45, (rand() - .5) * 1.4 + Math.PI / 2, 0, Math.PI * 2); ctx.fill();
-      }
     });
   }
 
@@ -324,11 +213,9 @@
       var H = pageHeight();
       if (force || W !== lastW || Math.abs(H - lastH) > 60) {
         drawCanvas();
-        if (W !== heroW) { heroW = W; buildHeroRoots(); }
       }
     }, 180);
   }
-  var heroW = 0;
 
   // ---------------------------------------------------------------
   // Reveal on scroll + active nav link
@@ -360,13 +247,10 @@
 
   // ---------------------------------------------------------------
   buildLitter();
-  buildFalling();
   setupReveal();
   setupNav();
 
   function start() {
-    heroW = document.documentElement.clientWidth;
-    buildHeroRoots();
     drawCanvas();
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
