@@ -145,7 +145,6 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .split { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 @media (min-width: 880px), print {
   .split--glance  { grid-template-columns: 1.25fr .9fr; }
-  .split--concept { grid-template-columns: .85fr 1.15fr; align-items: center; }
   .split--unfolds { grid-template-columns: 1.1fr .9fr; }
   .split--look    { grid-template-columns: 1fr 1fr; }
   .split--timeline{ grid-template-columns: 1.5fr .7fr; }
@@ -273,10 +272,6 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 
 /* ---------- A: concept ---------- */
 
-.concept__potatoes { margin: 0; position: relative; }
-.concept__potatoes img {
-  filter: drop-shadow(0 25px 25px rgba(0, 0, 0, .8)) saturate(.95) brightness(.95);
-}
 .prose--wide { margin-top: clamp(2.5rem, 6vw, 4rem); }
 .columns p { max-width: none; }
 @media (min-width: 880px) {
@@ -338,20 +333,16 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   background: rgba(95, 122, 63, .08);
 }
 
-/* field sketchbook page */
-.sketch {
-  margin: clamp(3rem, 7vw, 5rem) auto 0; max-width: 62rem;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-    #efe7d6;
-  padding: clamp(.8rem, 2vw, 1.4rem) clamp(.8rem, 2vw, 1.4rem) .6rem;
-  box-shadow: 0 40px 70px -25px rgba(0, 0, 0, .95);
-  position: relative;
+/* storyboard */
+.sketch { margin: clamp(2.5rem, 6vw, 4rem) 0 0; }
+.sketch img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .95), 0 0 0 1px rgba(160, 122, 85, .22);
 }
-.sketch img { mix-blend-mode: multiply; filter: sepia(.25) contrast(1.05); }
 .sketch figcaption {
-  font-family: var(--display); font-style: italic; color: #5b4330; text-align: center;
-  padding: .6rem 0 .2rem; font-size: 1rem;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-dim); margin-top: .9rem;
 }
 
 .needs { margin-top: clamp(4rem, 9vw, 6.5rem); max-width: 56rem; }
@@ -522,12 +513,11 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   .facts div { padding: 1mm 0; grid-template-columns: 26mm 1fr; }
   .facts dd { font-size: 9.6pt; }
 
-  .concept__potatoes img { max-width: 52mm; margin-inline: auto; filter: none; }
   .prose--wide { margin-top: 5mm; }
   .columns { columns: 3; column-gap: 6mm; }
 
   .taproot li { padding-bottom: 3.5mm; }
-  .photo img, .sketch, .archer img, .portrait img { box-shadow: none; }
+  .photo img, .archer img, .portrait img { box-shadow: none; }
   .photo::after { display: none; }
   .photo--tall { position: static; }
   .photo--tall img { max-height: 80mm; width: auto; margin-inline: auto; }
@@ -535,7 +525,8 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   .swatches { gap: 3mm 5mm; margin-top: 3mm; }
   .swatch { width: 9mm; height: 9mm; }
   .sounds { margin-top: 3mm; }
-  .sketch { margin-top: 4mm; max-width: 108mm; padding: 3mm 3mm 1mm; }
+  .sketch { margin-top: 4mm; }
+  .sketch img { box-shadow: none; }
   .needs { margin-top: 7mm; }
   .needs__list { margin-top: 3mm; gap: 3mm; grid-template-columns: 1fr 1fr; }
   .needs__list li { padding: 3mm 4mm; }
