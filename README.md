@@ -1,6 +1,6 @@
 # ROOTS — the story of a smuggled sweet potato
 
-Website for **ROOTS**, a 30-minute wordless outdoor solo of contortion, foot archery and aerial silks by Gabrielle Simard-Moore. Target premiere: spring 2027.
+Website for **ROOTS**, a 30-minute wordless outdoor solo of contortion, foot archery and aerial silks by Gabrielle Simard-Moore. Target premiere: spring 2028.
 
 It's a static site (plain HTML, CSS and a little JavaScript, no build step) served by GitHub Pages.
 
