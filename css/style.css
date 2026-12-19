@@ -143,7 +143,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .prose strong { color: var(--paper); font-weight: 600; }
 
 .split { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-@media (min-width: 880px) {
+@media (min-width: 880px), print {
   .split--glance  { grid-template-columns: 1.25fr .9fr; }
   .split--concept { grid-template-columns: .85fr 1.15fr; align-items: center; }
   .split--unfolds { grid-template-columns: 1.1fr .9fr; }
@@ -165,6 +165,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 }
 .btn:hover { background: var(--paper); color: var(--soil-3); transform: translateY(-2px); }
 .btn--ghost { background: transparent; color: var(--lichen); border-color: rgba(185, 196, 143, .5); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .8rem; }
 .btn--ghost:hover { background: rgba(185, 196, 143, .1); color: var(--paper); }
 
 /* photos sitting in the soil */
@@ -194,7 +195,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto;
   display: grid; gap: 2rem; align-items: center; position: relative; z-index: 2;
 }
-@media (min-width: 880px) { .hero__inner { grid-template-columns: 1.3fr .8fr; } }
+@media (min-width: 880px), print { .hero__inner { grid-template-columns: 1.3fr .8fr; } }
 
 .horizon--surface { color: var(--fern); }
 .horizon--surface span { color: var(--lichen); }
@@ -481,4 +482,97 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .js .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   PRINT / PDF — compact A4 version of the same page
+   ========================================================= */
+@page { size: A4; margin: 10mm 0; background: #120d09; }
+@page :first { margin-top: 0; }
+
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    background: var(--soil-2);
+  }
+  html { scroll-behavior: auto; font-size: 13.5px; }
+  body { font-size: 9pt; line-height: 1.36; }
+
+  .nav, .skip, .hero__cta, #roots-canvas, .no-print, .foot { display: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+  .wrap, .hero__inner { width: auto; margin: 0 14mm; }
+
+  /* hero becomes a compact cover block */
+  .hero { min-height: 0; padding: 12mm 0 4mm; display: block; overflow: visible; }
+  .hero__inner { grid-template-columns: 1.4fr .6fr; gap: 6mm; }
+  .hero__title { font-size: 66pt; text-shadow: none; }
+  .hero__sub { font-size: 13pt; margin: 3mm 0 4mm; }
+  .hero__lede { font-size: 10.5pt; text-shadow: none; }
+  .hero__by { margin: 4mm 0 0; }
+  .hero__sprout img { width: 44mm; animation: none; filter: none; }
+  .hero__sprout::after { display: none; }
+
+  .layer { padding: 4.5mm 0; }
+  h2 { font-size: 20pt; margin-bottom: 3.5mm; }
+  .h2--small { font-size: 14pt; margin-bottom: 2.5mm; }
+  h3 { font-size: 11.5pt; }
+  .horizon { margin-bottom: 1.5mm; font-size: 6.5pt; }
+  .prose p { margin-bottom: .7em; max-width: none; }
+  .split { gap: 7mm; }
+  .note { margin: -1mm 0 4mm; }
+
+  /* keep blocks whole across pages */
+  .tag, figure, .needs__list li, .ring li, .ring h3, .taproot li, .team div, .partners li,
+  .split--about, .split--contact, h2, h3, .horizon { break-inside: avoid; }
+  h2, h3, .horizon { break-after: avoid; }
+
+  .tag { padding: 4mm; box-shadow: none; }
+  .facts div { padding: 1mm 0; grid-template-columns: 26mm 1fr; }
+  .facts dd { font-size: 9.6pt; }
+
+  .concept__potatoes img { max-width: 52mm; margin-inline: auto; filter: none; }
+  .pull { font-size: 13pt; margin-bottom: 3mm !important; }
+  .prose--wide { margin-top: 5mm; }
+  .columns { columns: 3; column-gap: 6mm; }
+
+  .taproot li { padding-bottom: 3.5mm; }
+  .photo img, .sketch, .archer img, .portrait img { box-shadow: none; }
+  .photo::after { display: none; }
+  .photo--tall { position: static; }
+  .photo--tall img { max-height: 80mm; width: auto; margin-inline: auto; }
+
+  .swatches { gap: 3mm 5mm; margin-top: 3mm; }
+  .swatch { width: 9mm; height: 9mm; }
+  .sounds { margin-top: 3mm; }
+  .sketch { margin-top: 4mm; max-width: 108mm; padding: 3mm 3mm 1mm; }
+  .needs { margin-top: 7mm; }
+  .needs__list { margin-top: 3mm; gap: 3mm; grid-template-columns: 1fr 1fr; }
+  .needs__list li { padding: 3mm 4mm; }
+  .needs__list svg { width: 9mm; height: 9mm; }
+
+  .rings { gap: 4mm; }
+  .ring { padding: 3mm 4mm 1mm; }
+  .ring h3 { margin-bottom: 1.5mm; }
+  .ring li { padding: 1.4mm 0; grid-template-columns: 26mm 1fr; gap: 3mm; }
+  .archer { position: static; }
+  .archer img { max-width: 42mm; filter: none; }
+
+  .portrait { max-width: 36mm; }
+  .split--about { grid-template-columns: 40mm 1fr; }
+  .split--team { margin-top: 4mm; }
+  .team div { padding: .7mm 0; }
+  .partners { gap: 1.2mm; }
+  .partners li { padding: 1.2mm 3mm; }
+  .partners p { margin: 0; }
+
+  .split--contact { display: block; }
+  .layer--r { padding: 3mm 0 2mm; }
+  .layer--r .horizon, .photo--contact { display: none; }
+  .contact__name, .contact__place, .contact__mail, .contact__note { display: inline; margin: 0 4mm 0 0; }
+  .contact h2 { margin-bottom: 2mm; }
+  .contact__note { margin: 2mm 0; }
+  .photo--contact img { max-height: 38mm; width: auto; }
+  .contact__mail { text-decoration: none; }
+
 }
