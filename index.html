@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROOTS — the story of a smuggled sweet potato · Gabrielle Simard-Moore</title>
+  <meta name="description" content="ROOTS is a 30-minute wordless outdoor solo of contortion, foot archery and aerial silks set in a forest clearing, by Gabrielle Simard-Moore. Target premiere: spring 2027.">
+  <meta name="theme-color" content="#120d09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROOTS — the story of a smuggled sweet potato">
+  <meta property="og:description" content="A whimsical and melancholic solo of contortion, foot archery and aerial silks, set in a forest clearing.">
+  <meta property="og:image" content="assets/img/aerial-silks-forest.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- background layers: soil, roots, grain -->
+  <div class="soil" aria-hidden="true"></div>
+  <canvas id="roots-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="ROOTS, back to top">ROOTS</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#glance">The show</a></li>
+        <li><a href="#concept">Concept</a></li>
+        <li><a href="#unfolds">Story</a></li>
+        <li><a href="#look">Look &amp; music</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ SURFACE / HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__light" aria-hidden="true"></div>
+      <div class="hero__falling" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="horizon horizon--surface"><span>Surface</span> forest floor · 0 cm</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__word">Roots</span>
+          </h1>
+          <p class="hero__sub">— the story of a smuggled sweet potato —</p>
+          <p class="hero__lede">
+            A whimsical and melancholic solo of contortion, foot archery and aerial silks set within a forest clearing, surrounded by trees.
+          </p>
+          <p class="hero__lede hero__lede--quiet">
+            Inspired by personal family history, a story of crossing borders, reconnecting with family roots, and setting your own roots down.
+          </p>
+          <p class="hero__by">Gabrielle Simard-Moore</p>
+          <div class="hero__cta">
+            <a class="btn" href="#glance">Dig in</a>
+            <a class="btn btn--ghost" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <figure class="hero__sprout">
+          <img src="assets/img/sweet-potato-sprout.webp" width="854" height="1100"
+               alt="A sweet potato sprouting purple-green leaves on tall stems">
+        </figure>
+      </div>
+
+      <svg class="hero__roots" id="hero-roots" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <svg class="litter" id="litter" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
+    </section>
+
+    <!-- ============ O HORIZON: AT A GLANCE ============ -->
+    <section class="layer layer--o" id="glance" aria-labelledby="glance-title">
+      <div class="wrap">
+        <p class="horizon"><span>O horizon</span> leaf litter &amp; humus · 5 cm</p>
+        <h2 id="glance-title">The show at a glance</h2>
+
+        <div class="split split--glance">
+          <div class="prose">
+            <p class="dropcap">
+              <strong>ROOTS</strong> is a 30-minute, wordless solo performance set in a forest clearing, blending contortion, foot archery, and aerial silks. This piece is a personal odyssey, weaving my own journey as a traveler with my grandfather’s ancestral legacy.
+            </p>
+            <p>
+              Inspired by the absurdity of being detained at a border for carrying a bag of purple sweet potatoes, ROOTS explores the human struggle to find home amidst displacement. It is an invitation to anyone who has searched for belonging, only to discover that it cannot be found in borders or maps.
+            </p>
+            <p>
+              By reconnecting with the land, the show reveals that we do not need to “arrive” anywhere — we already belong here, rooted in the earth, the trees, and the natural world from which we all arise.
+            </p>
+          </div>
+
+          <aside class="tag" aria-label="Show facts">
+            <div class="tag__hole" aria-hidden="true"></div>
+            <p class="tag__head">Specimen&nbsp;No.&nbsp;1 · <em>Ipomoea batatas</em></p>
+            <dl class="facts">
+              <div><dt>Disciplines</dt><dd>Contortion, hand-balancing, foot archery and aerial silks</dd></div>
+              <div><dt>Length</dt><dd>30 minutes</dd></div>
+              <div><dt>Cast</dt><dd>One performer</dd></div>
+              <div><dt>Audience</dt><dd>All ages</dd></div>
+              <div><dt>Where</dt><dd>Outdoors, in the forest</dd></div>
+              <div><dt>The rigging</dt><dd>By an arborist, or on a free-standing aerial rig</dd></div>
+              <div><dt>Target premiere</dt><dd>Spring 2027</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A HORIZON: CONCEPT ============ -->
+    <section class="layer layer--a" id="concept" aria-labelledby="concept-title">
+      <div class="wrap">
+        <p class="horizon"><span>A horizon</span> topsoil · 20 cm</p>
+        <h2 id="concept-title">The concept</h2>
+
+        <div class="split split--concept">
+          <figure class="concept__potatoes">
+            <img src="assets/img/purple-sweet-potatoes.webp" width="574" height="371" loading="lazy"
+                 alt="A pile of purple sweet potatoes">
+            <figcaption>Contraband.</figcaption>
+          </figure>
+          <div class="prose">
+            <p class="pull">“My only real concern in that tense moment remained the hidden potatoes.”</p>
+            <p>
+              The inspiration for this performance stems from a real personal experience: while undergoing circus training in Montreal, I frequently crossed the United States–Canada border. On one occasion, I attempted to illicitly bring a bag of my favorite food — purple sweet potatoes — across the boundary. Detained, searched, and interrogated about my frequent travels and visible anxiety, my only real concern in that tense moment remained the hidden potatoes.
+            </p>
+          </div>
+        </div>
+
+        <div class="prose prose--wide columns">
+          <p>
+            The performance explores the multiple meanings of “roots” — from the lighthearted smuggling of a vegetable to ancestral legacy and displacement. Set in an outdoor forest, the show transitions from global wandering to grounding oneself in the environment.
+          </p>
+          <p>
+            The core narrative reflects personal family elements: her grandfather was a Canadian WWII veteran, earth-science educator, and bowyer. The purple sweet potato, originating in Japan, ties together themes of heritage, nature, and human borders.
+          </p>
+          <p>
+            Through contortion, the body shifts between comedic absurdity and tension during a border search. The piece ends with planting a potato into the earth, symbolizing resilience and setting down new roots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ E HORIZON: HOW THE SHOW UNFOLDS ============ -->
+    <section class="layer layer--e" id="unfolds" aria-labelledby="unfolds-title">
+      <div class="wrap">
+        <p class="horizon"><span>E horizon</span> where things wash through · 45 cm</p>
+        <h2 id="unfolds-title">How the show unfolds</h2>
+        <p class="note">The narrative outlined below represents a preliminary concept for the performance, subject to modification based on upcoming research and creative feedback.</p>
+
+        <div class="split split--unfolds">
+          <ol class="taproot">
+            <li>
+              <h3><span class="taproot__n">I</span> How it begins</h3>
+              <p>In a forest clearing, the performer sits whittling a piece of wood.</p>
+            </li>
+            <li>
+              <h3><span class="taproot__n">II</span> The root vegetable</h3>
+              <p>Discovering purple sweet potatoes in the soil, she playfully harvests them into a bag while contorting. Stopped at a boundary, she undergoes an interrogation through physical contortion, ending with her passage being rejected.</p>
+            </li>
+            <li>
+              <h3><span class="taproot__n">III</span> The aerial root</h3>
+              <p>Unearthing an aerial silk from the ground, she struggles with its resistance. The silk lifts her into dynamic aerial choreography, expressing the joy and lightness of travel.</p>
+            </li>
+            <li>
+              <h3><span class="taproot__n">IV</span> Uprooted &amp; ancestral roots</h3>
+              <p>The tone shifts to sorrow, conveying the weight of displacement and homesickness. Returning to the wood, she finishes whittling, revealing a completed handcrafted bow.</p>
+            </li>
+            <li>
+              <h3><span class="taproot__n">V</span> Growing roots</h3>
+              <p>Through breath and focus, she performs contortion archery across handstands, canes, and silks. Grounded, she plants a sweet potato into the soil and sits in quiet peace.</p>
+            </li>
+          </ol>
+
+          <figure class="photo photo--tall">
+            <img src="assets/img/aerial-silks-forest.jpg" width="1400" height="1519" loading="lazy"
+                 alt="An aerialist climbing a long cream silk hung from a tall tree, deep in a green forest">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ B HORIZON: LOOK, MUSIC, NEEDS ============ -->
+    <section class="layer layer--b" id="look" aria-labelledby="look-title">
+      <div class="wrap">
+        <p class="horizon"><span>B horizon</span> subsoil · 80 cm</p>
+        <h2 id="look-title">The look and the music</h2>
+
+        <div class="split split--look">
+          <div class="prose">
+            <p>
+              Earth tones — purple, brown, forest green — complement the natural setting. Visual elements are minimal: sweet potatoes, a wooden bow, aerial silks, and a rig designed to blend into the trees.
+            </p>
+            <ul class="swatches" aria-label="Colour palette">
+              <li><span class="swatch swatch--purple"></span>Sweet-potato purple</li>
+              <li><span class="swatch swatch--brown"></span>Bark &amp; soil brown</li>
+              <li><span class="swatch swatch--green"></span>Forest green</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <p>
+              The soundtrack features acoustic guitar and piano integrated with natural sounds like wind, water, and birdsong.
+            </p>
+            <ul class="sounds" aria-label="Sounds">
+              <li>acoustic guitar</li><li>piano</li><li>wind</li><li>water</li><li>birdsong</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="sketch">
+          <img src="assets/img/storyboard.jpg" width="1500" height="998" loading="lazy"
+               alt="Storyboard sketches in six panels: a figure among trees with purple sweet potatoes, a bow, small hand-balancing canes and a purple aerial silk hanging from a branch">
+          <figcaption>Storyboard sketches — the clearing, the silk, the bow and the potatoes.</figcaption>
+        </figure>
+
+        <div class="needs" id="needs">
+          <h2 class="h2--small">What the show needs <span>space &amp; setup</span></h2>
+          <p>The show can be rigged from a suitable tree by an arborist or staged with a free-standing aerial rig. Requirements include:</p>
+          <ul class="needs__list">
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V20M24 26c-6-2-10-7-10-13 6 0 10 4 10 10M24 22c4-1 8-5 8-11-5 0-8 4-8 9" /><path d="M8 44h32" /></svg>
+              <p>A forest space with trees where aerial can be rigged <strong>or</strong> enough space and height to set up and use an aerial rig on firm, level ground.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c10 8 10 28 0 36" /><path d="M14 6v36" stroke-dasharray="2 3"/><path d="M8 24h34M36 19l6 5-6 5" /></svg>
+              <p>For archery: a clear space on one side, away from people, kept for the shots.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ B/C: TIMELINE ============ -->
+    <section class="layer layer--bc" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <p class="horizon"><span>Bt horizon</span> layers laid down over time · 1.2 m</p>
+        <h2 id="timeline-title">Timeline</h2>
+
+        <div class="split split--timeline">
+          <div class="rings">
+            <div class="ring">
+              <h3>Research <span>Summer 2026</span></h3>
+              <ul>
+                <li><time>May 11–24</time><p>Two-week research residency with <strong>La Tohu</strong> in Montreal, Canada. Focus on experimenting with skills, sequences, and qualities of movement inspired by the show concept.</p></li>
+                <li><time>July 1–16</time><p>Self-organized: two weeks of research isolated in a forest in upstate New York. Focus on experimenting with the relationship with the forest, and improvising using the disciplines (silks, contortion, archery) with natural elements and sounds. Concluded with a work-in-progress showing to friends and family.</p></li>
+              </ul>
+            </div>
+            <div class="ring">
+              <h3>Residencies <span>Fall 2026 / Winter 2027</span></h3>
+              <ul>
+                <li><time>October 19–30</time><p>Two weeks of creation at <strong>ASBL Trapeze</strong>. Focus on building the broader structure of the show, storytelling, and choreography with the help of Andrea, my outside eye.</p></li>
+                <li><time>November 22</time><p>First try-out at <strong>Circus Planeet</strong> with feedback to show initial structure and ideas.</p></li>
+                <li><time>December 15</time><p>Public showing of a short piece of the show at ASBL Trapeze, to young children.</p></li>
+                <li><time>Residency TBD</time><p>Make broad adjustments based on feedback, refine music choices, and add more choreographic detail to the show, with the help of outside eyes.</p></li>
+                <li><time>February 18</time><p>Second try-out at Circus Planeet with feedback.</p></li>
+                <li><time>Residency TBD</time><p>Make adjustments from feedback and further smooth out the show with the help of outside eyes. Plan an official premiere, create promotional material, and do outreach.</p></li>
+              </ul>
+            </div>
+            <div class="ring ring--bloom">
+              <h3>Spring 2027 <span>Premiere</span></h3>
+              <ul>
+                <li><time>April</time><p>Third try-out at Circus Planeet with feedback.</p></li>
+                <li><time>Residency TBD</time><p>Final polishing and staging of the show, with site-specific research with outdoor elements, and final adjustments based on feedback.</p></li>
+                <li><time>TBD</time><p><strong>Public premiere.</strong></p></li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="archer">
+            <img src="assets/img/foot-archery.webp" width="482" height="600" loading="lazy"
+                 alt="Gabrielle in a handstand on canes, drawing a bow with her feet">
+            <figcaption>Foot archery on hand-balancing canes.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C HORIZON: ABOUT & TEAM ============ -->
+    <section class="layer layer--c" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="horizon"><span>C horizon</span> parent material · 2 m</p>
+        <div class="split split--about">
+          <figure class="portrait">
+            <img src="assets/img/gabrielle-portrait.jpg" width="511" height="560" loading="lazy"
+                 alt="Portrait of Gabrielle Simard-Moore smiling, in front of ivy">
+          </figure>
+          <div class="prose">
+            <h2 id="about-title">About me</h2>
+            <p>
+              <strong>Gabrielle Simard-Moore</strong> is a professional contortionist and aerialist whose background as an environmental scientist in upstate New York deeply informs her artistic work. ROOTS draws directly from this background and her family history.
+            </p>
+            <p>
+              Her performance history spans circus theater productions, cabarets, festivals, and dinner shows throughout Europe and the United States, showcasing acts in contortion, lyra, and silks.
+            </p>
+            <p>
+              She completed foundational training at The Circus Project and A-WOL Dance Collective in Portland, Oregon, followed by advanced instruction in Montreal, Argentina, and Mongolia. Her work focuses on contortion, silks, hand-balancing, and foot archery.
+            </p>
+          </div>
+        </div>
+
+        <div class="split split--team" id="team">
+          <div>
+            <h2 class="h2--small">The team</h2>
+            <dl class="team">
+              <div><dt>Created &amp; performed by</dt><dd>Gabrielle Simard-Moore</dd></div>
+              <div><dt>Outside eye</dt><dd>Andrea Gonzalez</dd></div>
+              <div><dt>Silks choreography</dt><dd>Barbara Valasquez</dd></div>
+              <div><dt>Contortion / handstands choreography</dt><dd>Ulzii Kee</dd></div>
+              <div><dt>Music</dt><dd>Justin Holmes</dd></div>
+              <div><dt>Design &amp; scenography</dt><dd>Jose Castellitti</dd></div>
+              <div><dt>Rigging &amp; safety</dt><dd><em>to be confirmed</em></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h2 class="h2--small">Partners &amp; support</h2>
+            <ul class="partners">
+              <li><strong>Fabriek Artistik — Circus Planeet</strong><span>Ghent, Belgium</span><p>Providing workspace, try-outs with expert feedback, and a budget for outside eye / artistic coaching.</p></li>
+              <li><strong>ASBL Trapeze</strong><p>Workspace and organizing work-in-progress viewings at the school.</p></li>
+              <li><strong>La Tohu</strong><span>Montreal, Canada</span><p>Artist residency.</p></li>
+              <li><strong>Ell Circo Dell Fuego</strong><p>Workspace.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ R HORIZON: CONTACT ============ -->
+    <section class="layer layer--r" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="horizon"><span>R horizon</span> bedrock · where it all comes from</p>
+        <div class="split split--contact">
+          <div class="contact">
+            <h2 id="contact-title">Contact</h2>
+            <p class="contact__name">Gabrielle Simard-Moore</p>
+            <p class="contact__place">Brussels, Belgium</p>
+            <p><a class="contact__mail" href="mailto:gsimardmoore@gmail.com">gsimardmoore@gmail.com</a></p>
+            <p class="contact__note">A performance reel and photos are available on request.</p>
+            <a class="btn" href="mailto:gsimardmoore@gmail.com?subject=ROOTS">Write to me about ROOTS</a>
+          </div>
+          <figure class="photo photo--contact">
+            <img src="assets/img/silks-in-the-woods.jpg" width="600" height="835" loading="lazy"
+                 alt="An aerialist curled in grey silks hung among trees, watched by an audience in a garden">
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><span class="foot__brand">ROOTS</span> · Gabrielle Simard-Moore · a solo for the forest · premiering spring 2027</p>
+    <p><a href="#top">Back to the surface ↑</a></p>
+  </footer>
+
+  <script src="js/roots.js" defer></script>
+</body>
+</html>
