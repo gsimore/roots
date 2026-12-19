@@ -280,12 +280,6 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .concept__potatoes img {
   filter: drop-shadow(0 25px 25px rgba(0, 0, 0, .8)) saturate(.95) brightness(.95);
 }
-.pull {
-  font-family: var(--display); font-style: italic; font-weight: 400;
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); line-height: 1.2;
-  color: var(--tuber-lt); margin-bottom: 1.4rem !important;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-}
 .prose--wide { margin-top: clamp(2.5rem, 6vw, 4rem); }
 .columns p { max-width: none; }
 @media (min-width: 880px) {
@@ -532,7 +526,6 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   .facts dd { font-size: 9.6pt; }
 
   .concept__potatoes img { max-width: 52mm; margin-inline: auto; filter: none; }
-  .pull { font-size: 13pt; margin-bottom: 3mm !important; }
   .prose--wide { margin-top: 5mm; }
   .columns { columns: 3; column-gap: 6mm; }
 
