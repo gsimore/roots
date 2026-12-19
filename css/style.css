@@ -309,7 +309,7 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
 .taproot__n { font-family: var(--mono); font-size: .75rem; color: var(--root); font-weight: 400; min-width: 1.6rem; }
 .taproot p { margin: 0; max-width: 34em; color: var(--text); }
 
-.photo--tall img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+.photo--tall img { aspect-ratio: 3 / 5; object-fit: cover; object-position: 50% 55%; }
 @media (min-width: 880px) { .photo--tall { position: sticky; top: 6rem; } }
 
 /* ---------- B: look / needs ---------- */
