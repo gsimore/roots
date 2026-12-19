@@ -526,10 +526,10 @@ h3 { font-size: 1.4rem; margin: 0 0 .4rem; font-variation-settings: "SOFT" 100, 
   .rings { gap: 4mm; }
   .ring { padding: 3mm 4mm 1mm; }
   .ring h3 { margin-bottom: 1.5mm; }
-  .ring li { padding: 1.4mm 0; grid-template-columns: 26mm 1fr; gap: 3mm; }
+  .ring li { padding: 1mm 0; grid-template-columns: 26mm 1fr; gap: 3mm; }
   .photo--wide { margin-bottom: 4mm; }
   .restyled { font-size: 5.5pt; top: 1.5mm; left: 1.5mm; padding: .6mm 1.4mm; backdrop-filter: none; }
-  .photo--wide img { max-height: 46mm; width: auto; }
+  .photo--wide img { max-height: 36mm; width: auto; }
   .timeline { max-width: none; }
 
   .portrait { max-width: 36mm; }
