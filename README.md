@@ -12,7 +12,7 @@ css/style.css         the dark forest-floor theme
 js/roots.js           procedurally drawn roots, leaf litter, falling leaves, scroll reveals
 assets/img/           photos and cut-outs from the dossier
 assets/favicon.svg
-ROOTS-Gabrielle-Simard-Moore.pdf   4-page A4 PDF of the site (linked from the page)
+ROOTS-Gabrielle-Simard-Moore.pdf   one-page PDF of the site, A4 wide and as long as the site (linked from the page)
 tools/make-pdf.js     builds that PDF from the page's print styles
 tools/compress-pdf.py shrinks the PDF's photos
 ```
@@ -27,7 +27,7 @@ The page has a dark soil-brown background with simple root lines drawn along the
 
 ## The PDF
 
-`ROOTS-Gabrielle-Simard-Moore.pdf` is a compact A4 version of the website, made from the print styles at the end of `css/style.css`. After you change the text, rebuild it so the two stay in step (needs Node.js and Python):
+`ROOTS-Gabrielle-Simard-Moore.pdf` is a version of the website on one long, unbroken A4-wide page, made from the print styles at the end of `css/style.css`. After you change the text, rebuild it so the two stay in step (needs Node.js and Python):
 
 ```bash
 npm install playwright && npx playwright install chromium
